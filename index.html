@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Operation Calle Ocho — Field Kit</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0d47a1">
+  <link rel="icon" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="title">OPERATION CALLE OCHO — FIELD KIT</div>
+    <div class="version-pill">Field Kit v1.0 — Aug 11, 2025</div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="notes">Notes</button>
+      <button class="tab-btn" data-tab="checklist">Checklist</button>
+      <button class="tab-btn" data-tab="photos">Photos</button>
+      <button class="tab-btn" data-tab="hints">Hints</button>
+      <button class="tab-btn" data-tab="backup">Backup</button>
+    </div>
+
+    <section id="notes" class="section active card">
+      <h3>Notes</h3>
+      <textarea class="notes" id="notesText" placeholder="Write mission notes here. Autosaves."></textarea>
+      <div class="row" style="margin-top:8px;">
+        <button class="button ghost" id="copyNotes">Copy Notes</button>
+        <small class="muted" id="notesSavedAt"></small>
+      </div>
+    </section>
+
+    <section id="checklist" class="section card">
+      <h3>Checklist</h3>
+      <div class="row">
+        <input class="input" id="newItemText" type="text" placeholder="Add checklist item" />
+        <button class="button primary" id="addItemBtn">Add</button>
+        <button class="button ghost" id="clearCompletedBtn">Clear Completed</button>
+      </div>
+      <div id="list" class="list"></div>
+    </section>
+
+    <section id="photos" class="section card">
+      <h3>Photos / Evidence</h3>
+      <div class="row">
+        <input class="input" id="photoInput" type="file" accept="image/*" capture="environment" multiple />
+        <button class="button ghost" id="openCameraTip">How to capture</button>
+      </div>
+      <div style="margin-top:8px;">
+        <small class="muted">Photos are saved on-device (IndexedDB). They persist across refresh/lock. You can export a backup JSON anytime.</small>
+      </div>
+      <div id="grid" class="grid" style="margin-top:10px;"></div>
+    </section>
+
+    <section id="hints" class="section card">
+      <h3>Hints & Findings</h3>
+      <div class="row">
+        <input class="input" id="newHintText" type="text" placeholder="Add a hint or finding" />
+        <button class="button primary" id="addHintBtn">Add</button>
+      </div>
+      <div id="hintsList" class="list"></div>
+    </section>
+
+    <section id="backup" class="section card">
+      <h3>Backup & Sync</h3>
+      <div class="row">
+        <button class="button primary" id="exportBtn">Export Backup (.json)</button>
+        <label class="button ghost" for="importFile">Import Backup</label>
+        <input style="display:none" id="importFile" type="file" accept="application/json" />
+        <button class="button danger" id="wipeBtn">Wipe All Data</button>
+      </div>
+      <p><small class="muted">
+        Tip: To share with Ralph, export your backup and send the JSON. They can import it into their Field Kit and keep working.
+      </small></p>
+    </section>
+  </main>
+
+  <div id="photoModal" class="modal">
+    <div class="panel">
+      <img id="modalImage" alt="evidence preview" />
+      <div class="row">
+        <input class="input" id="photoNote" placeholder="Add a note to this photo" />
+        <button class="button primary" id="savePhotoNote">Save Note</button>
+        <button class="button danger" id="deletePhoto">Delete Photo</button>
+        <button class="button ghost" id="closeModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <small class="muted">Data stored locally with instant autosave.</small>
+    <small class="muted">© 2025 Field Kit</small>
+  </footer>
+
+  <script defer src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./service-worker.js'); }
+  </script>
+</body>
+</html>
